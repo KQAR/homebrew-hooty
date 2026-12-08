@@ -18,8 +18,8 @@
 class HootyServer < Formula
   desc "Host daemon for Hooty: drive the coding agents on your Mac from your phone"
   homepage "https://hooty.kqar.cc/"
-  url "https://github.com/KQAR/homebrew-hooty/releases/download/v0.0.43/hooty-server-0.0.43-arm64.tar.gz"
-  sha256 "b1b51f50cef5599951f45096587ed6f3cd7522ba9416774de3de6ed014e34b1f"
+  url "https://github.com/KQAR/homebrew-hooty/releases/download/v0.0.44/hooty-server-0.0.44-arm64.tar.gz"
+  sha256 "f0c83b0295760e3c6160e075c6a62093a22a1fa13e7d4164a4e12a0db7549231"
 
   # Apple silicon only. The tarball carries one slice; an x86_64 one that nothing here can
   # execute would be a claim rather than support (`server/release.sh`), and without this a
