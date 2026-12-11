@@ -2,35 +2,28 @@
 #
 # This is `cask.rb.in`: `server/release.sh` fills in the version, the url and the sha256 and
 # writes the result to `server/dist/hooty.rb`, which is what goes into `Casks/hooty.rb` in the
-# tap. It is templated *here*, beside the app, for the same reason `install.sh.in` is: the
+# tap. It is templated *here*, beside the app, because the
 # caveats and the `zap` list describe what this app does to the machine, and they have to
 # change in the commit that changes it, not in another repository afterwards.
-#
-# A cask rather than a formula because this is an app bundle. `Formula/hooty-server.rb` stays
-# where it is and ships the CLI — the two are the same daemon, and a machine may want either.
 #
 # The stanza order below is Homebrew's, not a preference: `brew style`'s Cask/StanzaOrder cop
 # rejects any other, and `livecheck` in particular belongs above `depends_on`.
 cask "hooty" do
-  version "0.0.47"
-  sha256 "a0e72db5ba8dda5a9bedc49cd2ebaab2b093644a01dfadbf6077b01be0e267a0"
+  version "0.0.48"
+  sha256 "7ef6a0a32b35cdaf357110c537da0189c8e7b0ce5783f568f3dca77256c7a37f"
 
   # `#{version}` rather than the whole URL spelled out: `brew audit` reads a url that does not
   # mention the version as an *unversioned* one and asks for `sha256 :no_check`, which would
-  # mean shipping an image nothing checks. The tag is substituted whole because a packaging
-  # revision moves it and not the version (`server/release.sh --revision=`).
-  url "https://github.com/KQAR/homebrew-hooty/releases/download/v0.0.47/hooty-#{version}.dmg"
+  # mean shipping an image nothing checks. The tag is substituted whole because a few old
+  # releases carry a packaging suffix on it (`v0.0.1-3`).
+  url "https://github.com/KQAR/homebrew-hooty/releases/download/v0.0.48/hooty-#{version}.dmg"
   name "Hooty"
-  # No platform in a cask's description — `brew style`'s Cask/Desc cop rejects "Mac", which
-  # is how the formula next door words the same sentence.
+  # No platform in a cask's description — `brew style`'s Cask/Desc cop rejects "Mac".
   desc "Drive your coding agents from your phone"
   homepage "https://hooty.kqar.cc/"
 
-  # A packaging revision is a suffix on the *tag*, never on the version — the same binary
-  # under a new tag is what `server/release.sh --revision=` cuts, because a published asset is
-  # never replaced. Homebrew's default check reads the latest release's tag literally and then
-  # reports `0.0.1` as out of date against `0.0.1-3`; this regex drops the suffix so a
-  # revision is invisible here, exactly as it is to `brew info`.
+  # Some old tags carry a packaging suffix (`v0.0.1-3`). Homebrew's default check reads a tag
+  # literally and would report `0.0.1` as out of date against it; this regex drops the suffix.
   livecheck do
     url :url
     regex(/^v?(\d+(?:\.\d+)*)(?:-\d+)?$/i)
@@ -75,10 +68,7 @@ cask "hooty" do
       It serves udp/51820 and attaches to the Herdr and Orca sessions you already run — it
       never starts one of its own. Its state, including the host key, is in ~/.hooty.
 
-      You do not also need `hooty-server`: this app is the daemon. That formula is for a machine
-      with no graphical session, where a status item cannot run. Do not run both — one port,
-      one daemon. Each looks before it binds: the app tells you whose port it is and offers
-      to take it over, and `hooty-server run` waits (or, in a terminal, refuses).
+      This app is the daemon: there is nothing else to install or run.
     EOS
   end
 end
