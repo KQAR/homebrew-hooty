@@ -9,14 +9,14 @@
 # The stanza order below is Homebrew's, not a preference: `brew style`'s Cask/StanzaOrder cop
 # rejects any other, and `livecheck` in particular belongs above `depends_on`.
 cask "hooty" do
-  version "0.0.51"
-  sha256 "fb29637a002480213dd6fe2e7e83a91e274f7569c23149ed3f74e2939cfdc83a"
+  version "0.0.52"
+  sha256 "fff6df2c9e8a2be82bee2b1d230e9555101ccd1deb22d2ccc4dc331eb9176b3b"
 
   # `#{version}` rather than the whole URL spelled out: `brew audit` reads a url that does not
   # mention the version as an *unversioned* one and asks for `sha256 :no_check`, which would
   # mean shipping an image nothing checks. The tag is substituted whole because a few old
   # releases carry a packaging suffix on it (`v0.0.1-3`).
-  url "https://github.com/KQAR/homebrew-hooty/releases/download/v0.0.51/hooty-#{version}.dmg"
+  url "https://github.com/KQAR/homebrew-hooty/releases/download/v0.0.52/hooty-#{version}.dmg"
   name "Hooty"
   # No platform in a cask's description — `brew style`'s Cask/Desc cop rejects "Mac".
   desc "Drive your coding agents from your phone"
